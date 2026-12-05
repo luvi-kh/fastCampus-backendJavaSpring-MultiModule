@@ -1,0 +1,24 @@
+version: '3.3'
+
+services:
+  mysql:
+    image: mysql:latest
+    container_name: multimodule-mysql
+    restart: unless-stopped
+    ports:
+      # 로컬 PC에 이미 3306 포트가 사용 중이라면 "33060:3306" 등으로 변경하세요.
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root              # root 계정 비밀번호
+      MYSQL_DATABASE: multimodule_db         # {{DATABASE_NAME}}에 매핑될 DB명
+     # MYSQL_USER: root                       # {{USER_NAME}}에 매핑될 사용자명
+     # MYSQL_PASSWORD: root                   # {{PASSWORD}}에 매핑될 비밀번호
+      TZ: Asia/Seoul                         # application-local.yml의 time_zone과 일치
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - mysql-data:/var/lib/mysql
+
+volumes:
+  mysql-data:
